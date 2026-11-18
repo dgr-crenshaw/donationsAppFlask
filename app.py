@@ -28,10 +28,9 @@ import os
 from flask import send_from_directory
 
 now = datetime.now()  # current date NOT TIME since time must be server local
-# dateTime = now.strftime("%m/%d/%Y, %I:%M %p")
 dateTime = now.strftime("%m/%d/%Y")
 
-titleHeader = "66 West"
+titleHeader = "Prairie Pointe"
 
 # Base folder where this app lives
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))

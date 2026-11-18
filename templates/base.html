@@ -14,9 +14,9 @@
 
   </head>
   <body>
-    
+
     <nav class="navbar navbar-expand-md navbar-dark bg-secondary">
-        <a class="navbar-brand" href="{{ url_for('index')}}">66 West Donations</a>
+        <a class="navbar-brand" href="{{ url_for('index')}}">Prairie Pointe Donations</a>
         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
@@ -71,14 +71,14 @@
     <a class="nav-link" href="{{ url_for('logoutUser')}}">Logout {{session['user_name']}}
 </a>
 </li>
-{% endif %} 
+{% endif %}
 
             </ul>
         </div>
     </nav>
     <div class="container">
       {% block pageTitle %} {% endblock %}
-          
+
       {% with messages = get_flashed_messages(with_categories=true) %}
         {% if messages %}
           {% for category, message in messages %}
@@ -86,7 +86,7 @@
           {% endfor %}
         {% endif %}
       {% endwith %}
-      
+
       <!--
       {% for message in get_flashed_messages() %}
         <div class="alert alert-danger">{{ message }}</div>
