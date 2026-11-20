@@ -3,10 +3,10 @@
 {% block content %}
 <h1>{% block title %} Edit "{{ item['item'] }}" {% endblock %}</h1>
 
-    {% if not session['logged_in'] %}
+    {% if not session.get('logged_in') %}
 
         <p>You must be logged in to access this function.<br>
-        <p>Please <a href="{{ url_for('login')}}">login</a></p>
+        <p>Please <a href="{{ url_for('loginUser')}}">login</a></p>
 
     {% else %}
 
@@ -15,7 +15,7 @@
               <label for="item">Item</label>
                      <input type="text" name="item" placeholder="item"
                             class="form-control"
-                            value="{{ request.form['item'] or item['item'] }}">
+                            value="{{ request.form.get('item', item['item']) }}">
 
        <div class="form-group">
               <label for="category">Category:</label>
@@ -34,14 +34,14 @@
               <label for="have">Have</label>
               <input type="text" name="have" placeholder="have"
                      class="form-control"
-                     value="{{ request.form['have'] or item['have'] }}">
+                     value="{{ request.form.get('have', item['have']) }}">
        </div>
 
           <div class="form-group">
               <label for="goal">Goal</label>
               <input type="text" name="goal" placeholder="goal"
                      class="form-control"
-                     value="{{ request.form['goal'] or item['goal'] }}">
+                     value="{{ request.form.get('goal', item['goal']) }}">
        </div>
 
        <div class="form-group">

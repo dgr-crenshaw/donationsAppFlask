@@ -4,19 +4,19 @@
 
     <h1>Login to access inventory management functions</h1>
 
-    {% if session['logged_in'] %}
+    {% if session.get('logged_in') %}
 
         <p>You're already logged in.</p>
 
     {% else %}
 
-        <p>Log in here with your user name and password. If you are not a registered user contact the <a href="mailto:inventory.response@gmail.com?subject=I need access to the inventory functions">site admin</a> </p>
+        <p>Log in with your email address and password. If you are not registered, contact the <a href="mailto:{{ config['SUPPORT_EMAIL'] }}?subject=I%20need%20access%20to%20the%20inventory%20functions">site admin</a>.</p>
         <form action="{{ url_for('authenticateUser') }}" method="POST">
 
         <div class="form-group">
-            <input type="username" name="username" placeholder="Username">
+            <input type="email" name="username" placeholder="Email address" required>
             </br></br>
-            <input type="password" name="password" placeholder="Password">
+            <input type="password" name="password" placeholder="Password" required>
         </div>
 
         <div class="form-group">

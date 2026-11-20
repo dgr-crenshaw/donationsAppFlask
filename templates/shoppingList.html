@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 
 {% block content %}
-    <h1>{% block title %} 66 West Donations {% endblock %}</h1>
+    <h1>{% block title %} {{ config['PROGRAM_TITLE'] }} Shopping List {% endblock %}</h1>
     <p>Download and print a <a href="{{ url_for('pdfList')}}" target="_blank">shopping list</a></p>
 
     {% for categoryEntry in facilityDBCategory %}
@@ -10,18 +10,16 @@
         <thead>
             <tr>
                 <th>Item</th>
-                <th>Goal</th>
-                <th>Have</th>
+                <th>Quantity Needed</th>
             </tr>
         </thead>
         <tbody>
             {% for itemEntry in facilityDBInventory %}
                 <tr>
-                    {% if itemEntry['category'] == categoryEntry['category'] : %}
+                    {% if itemEntry['category'] == categoryEntry['category'] and itemEntry['goal'] > itemEntry['have'] : %}
 
                         <td>{{ itemEntry['item']}}</td>
-                        <td>{{ itemEntry['goal']}}</td>
-                        <td>{{ itemEntry['have']}}</td>
+                        <td>{{ [itemEntry['goal'] - itemEntry['have'], 0]|max }}</td>
                 </tr>
                     {% endif %}
             {% endfor %}

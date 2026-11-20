@@ -3,10 +3,10 @@
 {% block content %}
 <h1>{% block title %} Edit "{{ user['userName'] }}" {% endblock %}</h1>
 
-    {% if not session['logged_in'] %}
+    {% if not session.get('logged_in') %}
 
         <p>You must be logged in to access this function.<br>
-        <p>Please <a href="{{ url_for('login')}}">login</a></p>
+        <p>Please <a href="{{ url_for('loginUser')}}">login</a></p>
 
     {% else %}
 
@@ -16,28 +16,48 @@
               <label for="nameLast">Last Name</label>
               <input type="text" name="lastName" placeholder="Last Name"
                      class="form-control"
-                     value="{{ request.form['lastName'] or user['lastName'] }}">
+                     value="{{ request.form.get('lastName', user['lastName']) }}">
        </div>
 
           <div class="form-group">
               <label for="nameFirst">First Name</label>
               <input type="text" name="firstName" placeholder="First Name"
                      class="form-control"
-                     value="{{ request.form['firstName'] or user['firstName'] }}">
+                     value="{{ request.form.get('firstName', user['firstName']) }}">
        </div>
 
        <div class="form-group">
               <label for="nameLast">Email Address</label>
-              <input type="text" name="eMail" placeholder="Email"
+              <input type="email" name="eMail" placeholder="Email"
                      class="form-control"
-                     value="{{ request.form['eMail'] or user['eMail'] }}">
+                     value="{{ request.form.get('eMail', user['eMail']) }}">
        </div>
 
        <div class="form-group">
               <label for="nameLast">User Name</label>
-              <input type="text" name="userName" placeholder="User Name"
+              <input type="email" name="userName" placeholder="User Name"
                      class="form-control"
-                     value="{{ request.form['userName'] or user['userName'] }}">
+                     value="{{ request.form.get('userName', user['userName']) }}" disabled>
+       </div>
+
+       <div class="form-group">
+              <label for="permissions">Permission Level</label>
+              <select name="permissions" id="permissions" class="form-control">
+                {% for code, label in [('N','View only'),('I','Inventory Manager'),('A','Site Admin')] %}
+                <option value="{{ code }}" {% if user['permissions'] == code %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+                {% if user['permissions'] == 'S' and session.get('permissions') == 'S' %}
+                <option value="S" selected>Super Admin</option>
+                {% endif %}
+              </select>
+       </div>
+
+       <div class="form-group">
+              <label for="active">Account access</label>
+              <select name="active" id="active" class="form-control">
+                <option value="1" {% if user['active'] %}selected{% endif %}>Active</option>
+                <option value="0" {% if not user['active'] %}selected{% endif %}>Disabled</option>
+              </select>
        </div>
 
        <div class="form-group">

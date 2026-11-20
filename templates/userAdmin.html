@@ -2,12 +2,12 @@
 
 {% block content %}
 
-    <h1>{% block title %} 66 West Donations User Management {% endblock %}</h1>
+    <h1>{% block title %} {{ config['PROGRAM_TITLE'] }} User Management {% endblock %}</h1>
 
-    {% if not session['logged_in'] %}
+    {% if not session.get('logged_in') %}
 
         <p>You must be logged in to access this function.<br>
-        <p>Please <a href="{{ url_for('login')}}">login</a></p>
+        <p>Please <a href="{{ url_for('loginUser')}}">login</a></p>
 
     {% else %}
 
@@ -18,6 +18,9 @@
                 <th>User First Name</th>
                 <th>User Last Name</th>
                 <th>User Email</th>
+                <th>User Name</th>
+                <th>Permission</th>
+                <th>Access status</th>
                 <th>&nbsp;</th>
             </tr>
         </thead>
@@ -30,6 +33,8 @@
                         <td>{{ itemEntry['lastName']}}</td>
                         <td>{{ itemEntry['eMail']}}</td>
                         <td>{{ itemEntry['userName']}}</td>
+                        <td>{{ {'N':'View only','I':'Inventory Manager','A':'Site Admin','S':'Super Admin'}.get(itemEntry['permissions'], itemEntry['permissions']) }}</td>
+                        <td>{{ 'Active' if itemEntry['active'] else 'Disabled' }}</td>
                         <td><a href="{{ url_for('editUser', id=itemEntry['id']) }}">Edit</a></td>
                 </tr>
             {% endfor %}

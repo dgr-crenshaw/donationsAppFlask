@@ -2,12 +2,12 @@
 
 {% block content %}
 
-    <h1>{% block title %} 66 West Donations Inventory Management {% endblock %}</h1>
+    <h1>{% block title %} {{ config['PROGRAM_TITLE'] }} Inventory Management {% endblock %}</h1>
 
-    {% if not session['logged_in'] %}
+    {% if not session.get('logged_in') %}
 
         <p>You must be logged in to access this function.<br>
-        <p>Please <a href="{{ url_for('login')}}">login</a></p>
+        <p>Please <a href="{{ url_for('loginUser')}}">login</a></p>
 
     {% else %}
 
@@ -15,6 +15,8 @@
 
     {% for categoryEntry in facilityDBCategory %}
         <h3>{{ categoryEntry['category'] }}</h3>
+        <form method="post" action="{{ url_for('movePriority', kind='category', id=categoryEntry['id'], direction='up') }}" style="display:inline"><button aria-label="Move {{ categoryEntry['category'] }} up">Move category ↑</button></form>
+        <form method="post" action="{{ url_for('movePriority', kind='category', id=categoryEntry['id'], direction='down') }}" style="display:inline"><button aria-label="Move {{ categoryEntry['category'] }} down">↓</button></form>
     <table class="table table-striped">
         <thead>
             <tr>
@@ -22,6 +24,8 @@
                 <th>Item</th>
                 <th>Have</th>
                 <th>Goal</th>
+                <th>Last updated</th>
+                <th>Updated by</th>
                 <th>&nbsp;</th>
             </tr>
         </thead>
@@ -34,13 +38,18 @@
                         <td>{{ itemEntry['item']}}</td>
                         <td>{{ itemEntry['have']}}</td>
                         <td>{{ itemEntry['goal']}}</td>
-                        <td><a href="{{ url_for('editItem', id=itemEntry['id']) }}">Edit</a></td>
+                        <td>{{ itemEntry['updatedAt'] or '—' }}</td>
+                        <td>{{ itemEntry['enteredBy'] or '—' }}</td>
+                        <td><a href="{{ url_for('editItem', id=itemEntry['id']) }}">Edit</a>
+                        <form method="post" action="{{ url_for('movePriority', kind='item', id=itemEntry['id'], direction='up') }}" style="display:inline"><button aria-label="Move {{ itemEntry['item'] }} up">↑</button></form>
+                        <form method="post" action="{{ url_for('movePriority', kind='item', id=itemEntry['id'], direction='down') }}" style="display:inline"><button aria-label="Move {{ itemEntry['item'] }} down">↓</button></form></td>
                 </tr>
                     {% endif %}
             {% endfor %}
         </tbody>
     </table>
     {% endfor %}
+    <p><a href="{{ url_for('listCategories') }}">Rename categories</a></p>
 
     {% endif %}
 {% endblock %}

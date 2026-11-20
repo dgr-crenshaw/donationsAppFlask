@@ -1,16 +1,14 @@
 {% extends 'base.html' %}
-
 {% block content %}
-    <h1>{% block title %} 66 West Categories {% endblock %}</h1>
-
-{% if not session['logged_in']: %}
-
-    <p>You must be logged in to access this function.<br>
-    <p>Please <a href="{{ url_for('login')}}">login</a></p>
-
-{% else %}
+<h1>{% block title %}Manage Categories{% endblock %}</h1>
+<p>Renaming a category also updates all items assigned to it.</p>
 {% for categoryEntry in facilityDBCategory %}
-    <p>{{ categoryEntry['id'] }} &nbsp; {{ categoryEntry['category'] }}</p>
+<form method="post" action="{{ url_for('editCategory', id=categoryEntry['id']) }}" class="form-inline mb-2">
+  <label class="sr-only" for="category-{{ categoryEntry['id'] }}">Category name</label>
+  <input class="form-control mr-2" id="category-{{ categoryEntry['id'] }}" name="category" value="{{ categoryEntry['category'] }}" required>
+  <button class="btn btn-primary" type="submit">Save</button>
+</form>
+<form method="post" action="{{ url_for('movePriority', kind='category', id=categoryEntry['id'], direction='up') }}" class="d-inline"><button type="submit" aria-label="Move up">↑</button></form>
+<form method="post" action="{{ url_for('movePriority', kind='category', id=categoryEntry['id'], direction='down') }}" class="d-inline"><button type="submit" aria-label="Move down">↓</button></form>
 {% endfor %}
-{% endif %}
 {% endblock %}

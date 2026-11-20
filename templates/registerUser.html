@@ -44,8 +44,8 @@
         </div>
         
         <div class="form-group">
-        <label for="firstName">User Name</label>
-                <input type="text" name="userName" {{ contentDictionary['attribute']}}="{{ contentDictionary['attributeValueUserName'] }}"
+        <label for="userName">User Name (same as email address)</label>
+                <input type="email" name="userName" {{ contentDictionary['attribute']}}="{{ contentDictionary['attributeValueUserName'] }}"
                     class="form-control"
                     required>
         </div>
@@ -53,9 +53,8 @@
     <div class="form-group">
         <label for="permissions">Permissions:</label>
         <select name="permissions" id="permissions">
-                <option value="N">View Only</option>
-                <option value="A">Edit Inventory</option>
-                <option value="S">Manage Users</option>
+                <option value="I">Inventory Manager</option>
+                <option value="A">Site Admin</option>
         </select>
     </div>
 

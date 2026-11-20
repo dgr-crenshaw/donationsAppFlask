@@ -4,10 +4,10 @@
 
 <h1>{% block title %} 66 West Current Categories {% endblock %}</h1>
 
-{% if not session['logged_in'] %}
+    {% if not session.get('logged_in') %}
 
     <p>You must be logged in to access this function.<br>
-    <p>Please <a href="{{ url_for('login')}}">login</a></p>
+    <p>Please <a href="{{ url_for('loginUser')}}">login</a></p>
 
 {% else %}
 
@@ -20,7 +20,7 @@
         <label for="category">New Category Name</label>
         <input type="text" name="category"
         placeholder="Category"
-        value= "{{ request.form['category'] }}"></input>
+        value= "{{ request.form.get('category', '') }}"></input>
     </div>
 
     <div class="form-group">
