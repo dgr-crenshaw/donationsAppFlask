@@ -185,13 +185,13 @@ class PDF(FPDF):
 app = Flask(__name__)
 app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
 
-# configure email service using a gmail account
-app.config["MAIL_SERVER"] = os.getenv("MAIL_SERVER", "smtp.gmail.com")
+# Namecheap Private Email: SMTP submission uses SSL on port 465.
+app.config["MAIL_SERVER"] = os.getenv("MAIL_SERVER", "mail.privateemail.com")
 app.config["MAIL_PORT"] = int(os.getenv("MAIL_PORT", "465"))
-app.config["MAIL_USERNAME"] = os.getenv("MAIL_USERNAME", "")
+app.config["MAIL_USERNAME"] = os.getenv("MAIL_USERNAME", "support@crowswood.com")
 app.config["MAIL_PASSWORD"] = os.getenv("MAIL_PASSWORD", "")
 app.config["MAIL_DEFAULT_SENDER"] = os.getenv("MAIL_DEFAULT_SENDER", app.config["MAIL_USERNAME"])
-app.config["SUPPORT_EMAIL"] = os.getenv("SUPPORT_EMAIL", "inventory.response@gmail.com")
+app.config["SUPPORT_EMAIL"] = os.getenv("SUPPORT_EMAIL", "support@crowswood.com")
 app.config["PROGRAM_TITLE"] = titleHeader
 app.config["MAIL_USE_TLS"] = False
 app.config["MAIL_USE_SSL"] = True

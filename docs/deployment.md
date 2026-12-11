@@ -23,4 +23,6 @@ Run one service per drive with distinct `FACILITY_DB_PATH`, `PROGRAM_TITLE`, and
 
 ## Email
 
-Set `MAIL_SERVER`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_DEFAULT_SENDER`, and `SUPPORT_EMAIL`. SMTP must be reachable from the host. Invitation links use Flask external URL generation, so configure the HTTPS reverse proxy and host name.
+For Namecheap Private Email, use `MAIL_SERVER=mail.privateemail.com`, `MAIL_PORT=465`, `MAIL_USERNAME=support@crowswood.com`, `MAIL_DEFAULT_SENDER=support@crowswood.com`, and the mailbox's application password in `MAIL_PASSWORD`. Port 993 is for incoming IMAP; this app sends mail through SMTP on SSL port 465. Set `SUPPORT_EMAIL=support@crowswood.com` for the app's contact links.
+
+DigitalOcean blocks outbound SMTP on ports 25, 465, and 587 by default. The app's SMTP mail will not send from a new Droplet until that restriction is addressed, for example by requesting an exception from DigitalOcean or changing the app to use an email API. Invitation links use Flask external URL generation, so configure the HTTPS reverse proxy and host name.
