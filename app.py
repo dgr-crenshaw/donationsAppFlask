@@ -609,8 +609,8 @@ def loginUser():
 @app.route("/authenticateUser", methods=("POST",))
 def authenticateUser():
     if request.method == "POST":
-        uName = request.form["username"]
-        pWord = request.form["password"]
+        uName = request.form.get("username", "").strip()
+        pWord = request.form.get("password", "")
         pWord = pWord.encode("utf-8")
 
         conn = getDBConnection()
